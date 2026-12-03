@@ -1,0 +1,95 @@
+import json
+from pathlib import Path
+from tempfile import NamedTemporaryFile
+
+
+def leer_consulta(archivo):
+    return {
+        "id": archivo.stem,
+        "question": archivo.read_text(encoding="utf-8").strip(),
+    }
+
+
+def cargar_estados(ruta):
+    try:
+        estados = json.loads(ruta.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        return {}
+    except (ValueError, OSError) as exc:
+        raise SystemExit(f"No se pudo leer el estado {ruta}: {exc}") from exc
+    if not isinstance(estados, dict) or not all(
+        isinstance(registro, dict) and registro.get("status") in ("resolved", "needs_review", "error")
+        for registro in estados.values()
+    ):
+        raise SystemExit(f"El archivo de estado tiene un formato inválido: {ruta}")
+    return estados
+
+
+def guardar_estados(ruta, estados):
+    ruta.parent.mkdir(parents=True, exist_ok=True)
+    with NamedTemporaryFile(mode="w", encoding="utf-8", dir=ruta.parent, delete=False) as archivo:
+        temporal = Path(archivo.name)
+        try:
+            json.dump(estados, archivo, ensure_ascii=False, indent=2)
+            archivo.write("\n")
+        finally:
+            archivo.close()
+    try:
+        temporal.replace(ruta)
+    finally:
+        temporal.unlink(missing_ok=True)
+
+
+def validar_respuesta(respuesta, id_esperado):
+    campos = {"id", "category", "status", "answer", "reason", "sources"}
+    if not isinstance(respuesta, dict) or not campos.issubset(respuesta):
+        raise ValueError("La respuesta debe contener los seis campos requeridos.")
+
+    if respuesta["id"] != id_esperado:
+        raise ValueError("El ID de la respuesta no coincide con el de la consulta.")
+
+    if respuesta["status"] not in ("resolved", "needs_review"):
+        raise ValueError("El estado de la respuesta es inválido.")
+
+    fuentes_validas = ("institucion", "cursos", "inscripciones", "calendario", "certificaciones")
+    categorias_validas = (*fuentes_validas, "horarios", "fuera_de_alcance")
+    if respuesta["category"] not in categorias_validas:
+        raise ValueError("La categoría de la respuesta es inválida.")
+
+    fuentes = respuesta["sources"]
+    if not isinstance(fuentes, list) or any(fuente not in fuentes_validas for fuente in fuentes):
+        raise ValueError("sources debe ser una lista de fuentes permitidas.")
+    if len(fuentes) != len(set(fuentes)):
+        raise ValueError("sources no admite fuentes repetidas.")
+
+    answer = respuesta["answer"]
+    reason = respuesta["reason"]
+    if respuesta["status"] == "resolved":
+        if not isinstance(answer, str) or not answer.strip() or reason is not None or not fuentes:
+            raise ValueError("resolved requiere una respuesta con texto, reason nulo y al menos una fuente.")
+    elif answer is not None or not isinstance(reason, str) or not reason.strip():
+        raise ValueError("needs_review requiere answer nulo y un motivo con texto.")
+
+
+if __name__ == "__main__":
+    raiz = Path(__file__).resolve().parent
+    config = json.loads((raiz / "config.json").read_text(encoding="utf-8"))
+    carpeta = raiz / config["inbox_dir"]
+    if not carpeta.is_dir():
+        raise SystemExit(f"No se encontró la carpeta de consultas: {carpeta}")
+    archivos = sorted(carpeta.glob("*.txt"))
+    ruta_estado = raiz / config["state_file"]
+    estados = cargar_estados(ruta_estado)
+    print(f"Consultas encontradas: {len(archivos)}")
+    for archivo in archivos:
+        if estados.get(archivo.stem, {}).get("status") in ("resolved", "needs_review"):
+            continue
+        consulta = leer_consulta(archivo)
+        if not consulta["question"]:
+            estados[archivo.stem] = {
+                "id": archivo.stem,
+                "status": "error",
+                "reason": "La consulta está vacía.",
+            }
+            guardar_estados(ruta_estado, estados)
+        print(consulta["id"], "-", consulta["question"] or "(consulta vacía)")
