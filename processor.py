@@ -2,6 +2,8 @@ import json
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
+from http_client import WebhookError, call_n8n
+
 
 def leer_consulta(archivo):
     return {
@@ -84,12 +86,18 @@ if __name__ == "__main__":
     for archivo in archivos:
         if estados.get(archivo.stem, {}).get("status") in ("resolved", "needs_review"):
             continue
-        consulta = leer_consulta(archivo)
-        if not consulta["question"]:
-            estados[archivo.stem] = {
+        try:
+            consulta = leer_consulta(archivo)
+            if not consulta["question"]:
+                raise ValueError("La consulta está vacía.")
+            resultado = call_n8n(config["webhook_url"], consulta)
+            validar_respuesta(resultado, archivo.stem)
+        except (WebhookError, ValueError, OSError) as error:
+            resultado = {
                 "id": archivo.stem,
                 "status": "error",
-                "reason": "La consulta está vacía.",
+                "reason": str(error),
             }
-            guardar_estados(ruta_estado, estados)
-        print(consulta["id"], "-", consulta["question"] or "(consulta vacía)")
+        estados[archivo.stem] = resultado
+        guardar_estados(ruta_estado, estados)
+        print(archivo.stem, "-", resultado["status"])

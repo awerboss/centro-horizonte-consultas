@@ -32,6 +32,22 @@ Pueden usar las plantillas de `plantillas/` para crear los documentos de `docs/`
 
 ## Documentación de la solución del equipo
 
+### Ejecutar el procesador
+
+Desde la carpeta del proyecto, con Python 3.11 o posterior, creen `config.json` a partir de `config.example.json` si todavía no lo tienen:
+
+```bash
+cp -n config.example.json config.json
+```
+
+En `config.json`, `webhook_url` es la URL de producción del Webhook publicado, `inbox_dir` es la carpeta de consultas y `state_file` es el JSON donde Python guarda los resultados. Si la URL usa `127.0.0.1` o `localhost`, ejecuten Python en la misma computadora donde está el workflow.
+
+```bash
+python3 processor.py
+```
+
+Con la configuración de ejemplo, los resultados quedan en `data/state.json`. Al ejecutar de nuevo, el procesador omite los estados `resolved` y `needs_review`, y vuelve a intentar los que quedaron en `error`. Las pruebas locales y sus resultados están en [docs/pruebas.md](docs/pruebas.md).
+
 Durante el proyecto, reemplacen esta sección con información concreta:
 
 - Nombre del equipo e integrantes.
