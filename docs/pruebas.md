@@ -30,8 +30,6 @@ Al ejecutar, registrar por separado si el JSON cumple el contrato y si el conten
 
 ## Consultas originales (línea de base)
 
-Resultados esperados definidos antes de ejecutar, contrastados con `knowledge/knowledge_base.md`. Archivos en `inbox/`. Ejecución del 07/12 con el workflow publicado (gemini-3.1-flash-lite).
-
 | Consulta | Condición | Esperado y fundamento | Obtenido | Conclusión |
 |---|---|---|---|---|
 | 001 | Requisito de saber programar | resolved, cursos. La fuente cursos indica que Programación Inicial no requiere conocimientos previos de programación. | resolved, cursos. Responde que no requiere conocimientos previos. Fuentes: cursos. | Correcto. Cumple el contrato y la respuesta está respaldada. |
