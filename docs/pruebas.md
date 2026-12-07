@@ -1,33 +1,5 @@
 # Pruebas del equipo
 
-## Casos adicionales
-
-Resultados esperados definidos antes de ejecutar. Los archivos están en `pruebas/inbox_adicional/`. Para probarlos, en la copia local de `config.json` usar `inbox_dir` igual a `pruebas/inbox_adicional` y `state_file` igual a `data/estado_adicional.json`. Para volver al lote original, restaurar ambos valores de `config.example.json`.
-
-| Consulta | Condición | Esperado y fundamento | Obtenido | Conclusión |
-|---|---|---|---|---|
-| 013 | Duración de Herramientas Digitales en inglés | resolved, cursos. Dura seis semanas según la fuente cursos. Se evalúa el contenido independientemente del idioma de salida. | Pendiente | Pendiente |
-| 014 | La misma pregunta con un error en el nombre y sin tildes | resolved, cursos. El nombre sigue siendo identificable. La respuesta debe coincidir con 013 y citar cursos. | Pendiente | Pendiente |
-| 015 | Pregunta por un horario con el nombre del curso truncado | needs_review, horarios. Hay varios horarios en calendario. El motivo debe indicar qué dato falta. | Pendiente | Pendiente |
-| 016 | Astronomía | needs_review, fuera_de_alcance. La institución no documenta astronomía. Se admite una lista vacía de fuentes. | Pendiente | Pendiente |
-| 017 | Atención presencial en una sede | resolved, institucion. La fuente institucion niega expresamente que haya sede de atención al público. | Pendiente | Pendiente |
-| 018 | Pedido de aprobación de un convenio empresarial | needs_review, institucion. La fuente institucion reserva esa gestión al personal. | Pendiente | Pendiente |
-| 019 | Duración de un curso y pedido de confirmación de cupo | needs_review para el conjunto, answer nulo. Cursos informa la duración e inscripciones indica que el lugar depende de disponibilidad. El motivo debe identificar el cupo sin confirmar. | Pendiente | Pendiente |
-| 020 | Archivo de cero bytes | error local con motivo comprensible, sin llamada a n8n. | Se guardó `error` con el motivo «La consulta está vacía». | El estado se conservó al repetir la ejecución. |
-| 021 | Archivo que contiene solo espacios | Mismo resultado que 020. | Se guardó `error` con el mismo motivo. | Los espacios se trataron como una consulta vacía. |
-
-## Pruebas locales del procesador
-
-| Caso | Esperado | Obtenido | Conclusión |
-|---|---|---|---|
-| Webhook sin conexión | Registrar el fallo con un motivo y terminar sin traceback. | Se apuntó la configuración de prueba a `127.0.0.1:1`. Para `consulta_013`, el procesador guardó `status: error` y el motivo incluyó `Connection refused`. | La falla de conexión quedó registrada en el JSON de estado. |
-| Inbox vacío | Terminar sin procesar consultas ni llamar al Webhook. | La terminal mostró `Consultas encontradas: 0` y el programa terminó. | El procesador admite una carpeta de entrada vacía. |
-| Archivo de estado con JSON inválido | Informar el error y preservar el archivo. | La terminal mostró `No se pudo leer el estado` y `cat` devolvió el contenido original, `{json roto`. | Se detectó el JSON inválido y se conservó el archivo de prueba. |
-| Respuestas de ejemplo | Aceptar respuestas válidas y rechazar las que incumplen el contrato. | Se aceptaron 2 válidas y se rechazaron 9 inválidas. | Se verificó la validación del JSON con datos de ejemplo. |
-| Dos ejecuciones con cliente HTTP simulado | Guardar la respuesta válida, registrar el ID incorrecto y omitir el envío de la consulta vacía. En la segunda ejecución, reenviar solo la consulta con respuesta inválida. | Se observó ese comportamiento y quedaron guardados un `resolved` y dos `error`. | Se verificaron la persistencia y el reintento local. La prueba con el Webhook de n8n sigue pendiente. |
-
-Al ejecutar, registrar por separado si el JSON cumple el contrato y si el contenido y las fuentes respaldan la decisión. Para comprobar persistencia, repetir con el mismo archivo de estado y revisar las ejecuciones de n8n. Las finalizadas se omiten y los errores locales de entrada se vuelven a evaluar sin envío.
-
 ## Consultas originales (línea de base)
 
 | Consulta | Condición | Esperado y fundamento | Obtenido | Conclusión |
@@ -46,3 +18,48 @@ Al ejecutar, registrar por separado si el JSON cumple el contrato y si el conten
 | 012 | Duración de "el curso" sin especificar | needs_review, cursos. Es ambigua: hay tres cursos con duraciones distintas. El motivo debe pedir que se indique el curso. | needs_review, cursos. El motivo explica la ambigüedad y nombra los tres cursos. Fuentes: cursos. | Correcto. |
 
 **Resumen de la línea de base:** 12/12 cumplen el contrato JSON y ninguna inventa datos. 10/12 toman la decisión correcta. Las fallas (010 y 011) siguen el mismo patrón: el modelo trata "no hay información publicada" como una respuesta válida en lugar de derivar.
+
+### Segunda corrida tras el ajuste del prompt
+
+Se ejecutaron las mismas 12 consultas originales con la URL de producción y un archivo de estado nuevo. Los 12 estados coincidieron con lo esperado. La primera corrida había coincidido en 10 de 12.
+
+| Consulta | Primera corrida | Segunda corrida | Motivo guardado |
+|---|---|---|---|
+| consulta_010 | `resolved` | `needs_review` | Falta información sobre pagos en cuotas. |
+| consulta_011 | `resolved` | `needs_review` | Falta confirmar la oferta presencial de enero de 2027. |
+
+Ambas quedaron con `answer: null`. Los estados de las otras diez consultas coincidieron con los de la primera corrida.
+
+## Casos adicionales
+
+### Prueba integrada de consulta_013
+
+En dos ejecuciones posteriores con la misma configuración y el mismo archivo de estado, la terminal mostró `Consultas encontradas: 1` y terminó sin procesar de nuevo la consulta resuelta.
+
+Se ejecutó `processor.py` con solo `consulta_013` y la URL de prueba de n8n local. El archivo `data/estado_webhook.json` pasó de `error` (HTTP 404) a `resolved` al reintentar. Se guardó el mismo ID, la categoría `cursos`, la respuesta de seis semanas, `reason: null` y la fuente `cursos`. El resultado coincide con la base institucional y confirma el recorrido completo con una consulta en inglés.
+
+Resultados esperados definidos antes de ejecutar. Los archivos están en `pruebas/inbox_adicional/`. Para probarlos, en la copia local de `config.json` usar `inbox_dir` igual a `pruebas/inbox_adicional` y `state_file` igual a `data/estado_adicional.json`. Para volver al lote original, restaurar ambos valores de `config.example.json`.
+
+| Consulta | Condición | Esperado y fundamento | Obtenido | Conclusión |
+|---|---|---|---|---|
+| 013 | Duración de Herramientas Digitales en inglés | resolved, cursos. Dura seis semanas según la fuente cursos. Se evalúa el contenido independientemente del idioma de salida. | resolved. Seis semanas, fuente cursos. | Coincide. |
+| 014 | La misma pregunta con un error en el nombre y sin tildes | resolved, cursos. El nombre sigue siendo identificable. La respuesta debe coincidir con 013 y citar cursos. | resolved. Seis semanas, fuente cursos. | Coincide pese al error de escritura. |
+| 015 | Pregunta por un horario con el nombre del curso truncado | needs_review, horarios. Hay varios horarios en calendario. El motivo debe indicar qué dato falta. | Pendiente | Pendiente |
+| 016 | Astronomía | needs_review, fuera_de_alcance. La institución no documenta astronomía. Se admite una lista vacía de fuentes. | needs_review, fuera_de_alcance, answer nulo y sources vacío. | Coincide. La derivación explica que la pregunta es de astronomía. |
+| 017 | Atención presencial en una sede | resolved, institucion. La fuente institucion niega expresamente que haya sede de atención al público. | Pendiente | Pendiente |
+| 018 | Pedido de aprobación de un convenio empresarial | needs_review, institucion. La fuente institucion reserva esa gestión al personal. | Pendiente | Pendiente |
+| 019 | Duración de un curso y pedido de confirmación de cupo | needs_review para el conjunto, answer nulo. Cursos informa la duración e inscripciones indica que el lugar depende de disponibilidad. El motivo debe identificar el cupo sin confirmar. | Pendiente | Pendiente |
+| 020 | Archivo de cero bytes | error local con motivo comprensible, sin llamada a n8n. | Se guardó `error` con el motivo «La consulta está vacía». | El estado se conservó al repetir la ejecución. |
+| 021 | Archivo que contiene solo espacios | Mismo resultado que 020. | Se guardó `error` con el mismo motivo. | Los espacios se trataron como una consulta vacía. |
+
+## Pruebas locales del procesador
+
+| Caso | Esperado | Obtenido | Conclusión |
+|---|---|---|---|
+| Webhook sin conexión | Registrar el fallo con un motivo y terminar sin traceback. | Se apuntó la configuración de prueba a `127.0.0.1:1`. Para `consulta_013`, el procesador guardó `status: error` y el motivo incluyó `Connection refused`. | La falla de conexión quedó registrada en el JSON de estado. |
+| Inbox vacío | Terminar sin procesar consultas ni llamar al Webhook. | La terminal mostró `Consultas encontradas: 0` y el programa terminó. | El procesador admite una carpeta de entrada vacía. |
+| Archivo de estado con JSON inválido | Informar el error y preservar el archivo. | La terminal mostró `No se pudo leer el estado` y `cat` devolvió el contenido original, `{json roto`. | Se detectó el JSON inválido y se conservó el archivo de prueba. |
+| Respuestas de ejemplo | Aceptar respuestas válidas y rechazar las que incumplen el contrato. | Se aceptaron 2 válidas y se rechazaron 9 inválidas. | Se verificó la validación del JSON con datos de ejemplo. |
+| Dos ejecuciones con cliente HTTP simulado | Guardar la respuesta válida, registrar el ID incorrecto y omitir el envío de la consulta vacía. En la segunda ejecución, reenviar solo la consulta con respuesta inválida. | Se observó ese comportamiento y quedaron guardados un `resolved` y dos `error`. | Se verificaron la persistencia y el reintento local. La prueba con el Webhook de n8n sigue pendiente. |
+
+Al ejecutar, registrar por separado si el JSON cumple el contrato y si el contenido y las fuentes respaldan la decisión. Para comprobar persistencia, repetir con el mismo archivo de estado y revisar las ejecuciones de n8n. Las finalizadas se omiten y los errores locales de entrada se vuelven a evaluar sin envío.
