@@ -1,60 +1,29 @@
-# Sistema inteligente de gestión de consultas — starter
+# Centro Horizonte · Sistema de gestión de consultas
 
-Este paquete prepara el entorno de trabajo del Centro Horizonte, una institución ficticia. El equipo construirá el procesador Python y el workflow de n8n que utiliza Gemini para responder consultas con evidencia o derivarlas a revisión humana.
+Proyecto final de UTEC. Equipo: Maximiliano Bentancor, Isabel Sáez y Franco.
 
-## Por dónde empezar
+Python lee consultas desde archivos de texto y las envía al Webhook de n8n. El workflow lee la base institucional y le pide a Gemini que responda con respaldo en esa documentación o derive la consulta a revisión humana. Python valida el JSON recibido y guarda el resultado por ID. En una nueva ejecución omite las consultas finalizadas y vuelve a intentar las que quedaron en error.
 
-1. Consulten la consigna oficial y las tareas del proyecto en la plataforma.
-2. Consulten los [criterios de evaluación](criterios_evaluacion.md).
-3. Comiencen con las tareas de la plataforma y registren las decisiones del equipo. En «Preparar y verificar el entorno», sigan la [guía de inicio](guia_de_inicio.md).
-4. Durante el diseño, la implementación y las pruebas, consulten la [especificación técnica](especificacion_tecnica.md).
+## Configuración y ejecución
 
-La plataforma presenta el proyecto y sus tareas. La especificación define el intercambio de datos y los estados; la guía explica cómo preparar y comprobar las herramientas. Este README se actualizará para explicar cómo funciona y cómo se reproduce la solución del equipo.
+1. Abrí una terminal en la raíz del repositorio. Necesitás Python 3.11 o posterior y Docker con Compose. Consultá la [guía de inicio](guia_de_inicio.md) para preparar el entorno.
+2. Levantá n8n con `docker compose up -d --wait` y abrí [n8n local](http://localhost:5678). El Compose monta la base institucional en `/files/knowledge/knowledge_base.md`.
+3. Importá `workflow.json` desde el editor. En el nodo **Google Gemini Chat Model**, seleccioná o creá una credencial de Gemini. Publicá el workflow y copiá la **Production URL** del nodo Webhook.
+4. En una copia limpia del repo, copiá `config.example.json` a `config.json`. Reemplazá `webhook_url` por la URL copiada. `inbox_dir` indica dónde están las consultas y `state_file` dónde guardar el JSON. Si la URL dice `localhost`, ejecutá Python en la misma computadora que n8n.
+5. Ejecutá `python3 processor.py` (en PowerShell, `python processor.py` o `py -3 processor.py`). Con la configuración de ejemplo, el resultado queda en `data/state.json`.
 
-## Qué incluye el paquete
+## Reproducir las pruebas
 
-| Archivo o carpeta | Función |
-|---|---|
-| `compose.yaml` | Instancia local de n8n con versión fijada y volumen persistente |
-| `knowledge/knowledge_base.md` | Documentación sintética del Centro Horizonte |
-| `inbox/consulta_*.txt` | Doce consultas públicas de entrada |
-| `http_client.py` | Función `call_n8n` para el transporte HTTP |
-| `config.example.json` | Configuración local de ejemplo, sin claves |
-| `data/.gitkeep` | Carpeta para los archivos de ejecución locales |
-| `plantillas/` | Modelos vacíos de diseño, bitácora y pruebas |
-| `guia_de_inicio.md` | Preparación, verificaciones del entorno y diagnóstico |
-| `especificacion_tecnica.md` | Contrato JSON y política de estados requeridos para implementar y probar |
-| `criterios_evaluacion.md` | Rúbrica pública y evidencias evaluadas |
+- **Lote original.** Usá `inbox_dir: "inbox"` y un archivo de estado nuevo. Ejecutá el procesador y compará los 12 resultados con la tabla de pruebas. Después repetí con el mismo archivo para comprobar que se omiten las consultas finalizadas.
+- **Casos propios.** Usá `inbox_dir: "pruebas/inbox_adicional"` y otro archivo de estado. La 013 está en inglés, la 014 tiene un error de escritura y la 016 está fuera de alcance.
+- **Fallo y recuperación.** Seguí el guion de la [demo](presentacion/README.md) con su archivo de estado separado.
 
-El equipo desarrollará `processor.py` y `workflow.json` siguiendo la consigna de la plataforma y la especificación técnica.
+Tras ajustar el prompt, coincidieron **12 de 12 estados** frente a **10 de 12** en la primera corrida. Ese conteo mide la clasificación. La validación de Python comprueba el formato y la coherencia de los campos. El respaldo de las respuestas en las fuentes se revisa manualmente. La ejecución integrada requiere n8n y acceso a Gemini.
 
-Pueden usar las plantillas de `plantillas/` para crear los documentos de `docs/` al comenzar el primer hito. Si ya escribieron sus documentos, conserven ese trabajo. Las plantillas no son evidencias de trabajo hasta que el equipo las complete.
+## Documentación
 
-## Documentación de la solución del equipo
-
-### Ejecutar el procesador
-
-Desde la carpeta del proyecto, con Python 3.11 o posterior, creen `config.json` a partir de `config.example.json` si todavía no lo tienen:
-
-```bash
-cp -n config.example.json config.json
-```
-
-En `config.json`, `webhook_url` es la URL de producción del Webhook publicado, `inbox_dir` es la carpeta de consultas y `state_file` es el JSON donde Python guarda los resultados. Si la URL usa `127.0.0.1` o `localhost`, ejecuten Python en la misma computadora donde está el workflow.
-
-```bash
-python3 processor.py
-```
-
-Con la configuración de ejemplo, los resultados quedan en `data/state.json`. Al ejecutar de nuevo, el procesador omite los estados `resolved` y `needs_review`, y vuelve a intentar los que quedaron en `error`. Las pruebas locales y sus resultados están en [docs/pruebas.md](docs/pruebas.md).
-
-Durante el proyecto, reemplacen esta sección con información concreta:
-
-- Nombre del equipo e integrantes.
-- Qué construyeron y cómo recorre el sistema una consulta.
-- Cómo configurar e importar el workflow, seleccionar la credencial y ejecutar el procesador desde una copia limpia. Pueden enlazar la guía común para la instalación.
-- Cómo reproducir las pruebas y dónde consultar sus evidencias.
-- Decisiones, resultados y limitaciones, con enlaces a `docs/diseno.md`, `docs/bitacora.md` y `docs/pruebas.md`.
-- Presentación y demostración en `presentacion/README.md`.
-
-Antes de entregar, el README debe describir su solución y contener comandos que hayan comprobado.
+- [Diseño](docs/diseno.md)
+- [Bitácora](docs/bitacora.md)
+- [Pruebas y comparación](docs/pruebas.md)
+- [Guion de presentación y demo](presentacion/README.md)
+- [Contrato JSON](especificacion_tecnica.md)
