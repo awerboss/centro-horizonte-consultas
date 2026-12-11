@@ -76,10 +76,24 @@ def validar_respuesta(respuesta, id_esperado):
 if __name__ == "__main__":
     raiz = Path(__file__).resolve().parent
     config = json.loads((raiz / "config.json").read_text(encoding="utf-8"))
-    carpeta = raiz / config["inbox_dir"]
-    if not carpeta.is_dir():
-        raise SystemExit(f"No se encontró la carpeta de consultas: {carpeta}")
-    archivos = sorted(carpeta.glob("*.txt"))
+    
+    carpetas = config["inbox_dir"]
+    if isinstance(carpetas, str):
+        carpetas = [carpetas]
+
+    archivos = []
+    ids_vistos = set()
+    for nombre_carpeta in carpetas:
+        carpeta = raiz / nombre_carpeta
+        if not carpeta.is_dir():
+            raise SystemExit(f"No se encontró la carpeta de consultas: {carpeta}")
+        for archivo in sorted(carpeta.glob("*.txt")):
+            if archivo.stem in ids_vistos:
+                print(f"Aviso: el id {archivo.stem} está repetido en {carpeta}, se omite.")
+                continue
+            ids_vistos.add(archivo.stem)
+            archivos.append(archivo)
+
     ruta_estado = raiz / config["state_file"]
     estados = cargar_estados(ruta_estado)
     print(f"Consultas encontradas: {len(archivos)}")
