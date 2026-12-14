@@ -25,7 +25,7 @@ Tras ajustar el prompt, coincidieron **12 de 12 estados** frente a **10 de 12** 
 
 `chat.py` permite hacer consultas escribiéndolas en la terminal, sin crear archivos a mano. Usa el mismo `config.json` y el mismo Webhook que el procesador.
 
-1. Con n8n levantado y `config.json` configurado, ejecutá `python3 chat.py` (en PowerShell, `python chat.py`).
+1. Con n8n levantado y `config.json` configurado, ejecutá `python3 chat.py`.
 2. Escribí una consulta y presioná Enter. El programa muestra el estado, la respuesta o el motivo, la categoría y las fuentes.
 3. Escribí `salir` para terminar.
 
