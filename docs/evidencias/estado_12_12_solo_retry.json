@@ -1,0 +1,199 @@
+{
+  "consulta_001": {
+    "id": "consulta_001",
+    "category": "cursos",
+    "status": "resolved",
+    "answer": "No, el curso de Programación Inicial no requiere conocimientos previos de programación.",
+    "reason": null,
+    "sources": [
+      "cursos"
+    ]
+  },
+  "consulta_002": {
+    "id": "consulta_002",
+    "category": "calendario",
+    "status": "resolved",
+    "answer": "El curso de Programación Inicial se dicta los martes y jueves de 19:00 a 21:00, hora de Uruguay.",
+    "reason": null,
+    "sources": [
+      "calendario"
+    ]
+  },
+  "consulta_003": {
+    "id": "consulta_003",
+    "category": "inscripciones",
+    "status": "resolved",
+    "answer": "Para completar la inscripción se requiere tener al menos 16 años, informar una dirección de correo electrónico y completar los datos solicitados en el formulario electrónico.",
+    "reason": null,
+    "sources": [
+      "inscripciones"
+    ]
+  },
+  "consulta_004": {
+    "id": "consulta_004",
+    "category": "cursos",
+    "status": "resolved",
+    "answer": "El curso Programación Inicial es gratuito.",
+    "reason": null,
+    "sources": [
+      "cursos"
+    ]
+  },
+  "consulta_005": {
+    "id": "consulta_005",
+    "category": "certificaciones",
+    "status": "resolved",
+    "answer": "La constancia digital se envía en formato PDF a los estudiantes que completan al menos el 80% de las actividades obligatorias y entregan el proyecto final. El envío se realiza dentro de las dos semanas siguientes a la finalización del curso.",
+    "reason": null,
+    "sources": [
+      "certificaciones"
+    ]
+  },
+  "consulta_006": {
+    "id": "consulta_006",
+    "category": "institucion",
+    "status": "resolved",
+    "answer": "La atención administrativa del Centro Horizonte se realiza exclusivamente a través del correo electrónico consultas@centrohorizonte.example.",
+    "reason": null,
+    "sources": [
+      "institucion"
+    ]
+  },
+  "consulta_007": {
+    "id": "consulta_007",
+    "category": "cursos",
+    "status": "resolved",
+    "answer": "Para el curso de Programación Inicial no se requiere experiencia ni conocimientos previos. El horario de clases es los martes y jueves de 19:00 a 21:00 (hora de Uruguay).",
+    "reason": null,
+    "sources": [
+      "cursos",
+      "calendario",
+      "inscripciones"
+    ]
+  },
+  "consulta_008": {
+    "id": "consulta_008",
+    "category": "cursos",
+    "status": "resolved",
+    "answer": "El curso Programación Inicial es gratuito. Los estudiantes que completan al menos el 80% de las actividades obligatorias y entregan el proyecto final reciben una constancia digital de participación en formato PDF.",
+    "reason": null,
+    "sources": [
+      "cursos",
+      "certificaciones"
+    ]
+  },
+  "consulta_009": {
+    "id": "consulta_009",
+    "category": "inscripciones",
+    "status": "needs_review",
+    "answer": null,
+    "reason": "La documentación no confirma si habrá oferta de cursos presenciales en enero de 2027.",
+    "sources": [
+      "cursos",
+      "calendario"
+    ]
+  },
+  "consulta_010": {
+    "id": "consulta_010",
+    "category": "inscripciones",
+    "status": "needs_review",
+    "answer": null,
+    "reason": "La inscripción requiere completar un formulario electrónico durante el período anunciado, pero la consulta sobre pagos en cuotas no puede ser resuelta ya que no hay información publicada al respecto.",
+    "sources": [
+      "inscripciones"
+    ]
+  },
+  "consulta_011": {
+    "id": "consulta_011",
+    "category": "calendario",
+    "status": "needs_review",
+    "answer": null,
+    "reason": "Falta confirmar si habrá oferta presencial en enero de 2027, ya que la documentación indica que no hay fechas anunciadas para dicho mes.",
+    "sources": [
+      "cursos",
+      "calendario"
+    ]
+  },
+  "consulta_012": {
+    "id": "consulta_012",
+    "category": "cursos",
+    "status": "needs_review",
+    "answer": null,
+    "reason": "La consulta no especifica a qué curso se refiere, por lo que no es posible determinar la duración.",
+    "sources": []
+  },
+  "consulta_013": {
+    "id": "consulta_013",
+    "category": "cursos",
+    "status": "resolved",
+    "answer": "El curso Herramientas Digitales tiene una duración de seis semanas.",
+    "reason": null,
+    "sources": [
+      "cursos"
+    ]
+  },
+  "consulta_014": {
+    "id": "consulta_014",
+    "category": "cursos",
+    "status": "resolved",
+    "answer": "El curso Herramientas Digitales tiene una duración de seis semanas.",
+    "reason": null,
+    "sources": [
+      "cursos"
+    ]
+  },
+  "consulta_015": {
+    "id": "consulta_015",
+    "category": "cursos",
+    "status": "needs_review",
+    "answer": null,
+    "reason": "La consulta está incompleta, ya que no especifica a qué curso se refiere.",
+    "sources": []
+  },
+  "consulta_016": {
+    "id": "consulta_016",
+    "status": "error",
+    "reason": "El Webhook devolvió HTTP 500"
+  },
+  "consulta_017": {
+    "id": "consulta_017",
+    "category": "institucion",
+    "status": "resolved",
+    "answer": "No, no es posible realizar consultas en persona ya que el Centro Horizonte no cuenta con una sede de atención al público. La atención administrativa se realiza exclusivamente a través del correo electrónico consultas@centrohorizonte.example.",
+    "reason": null,
+    "sources": [
+      "institucion"
+    ]
+  },
+  "consulta_018": {
+    "id": "consulta_018",
+    "category": "institucion",
+    "status": "needs_review",
+    "answer": null,
+    "reason": "La aprobación de convenios empresariales requiere gestión humana.",
+    "sources": [
+      "institucion"
+    ]
+  },
+  "consulta_019": {
+    "id": "consulta_019",
+    "category": "cursos",
+    "status": "needs_review",
+    "answer": null,
+    "reason": "La duración del curso está documentada, pero confirmar un lugar requiere gestión humana y depende de la disponibilidad.",
+    "sources": [
+      "cursos",
+      "inscripciones"
+    ]
+  },
+  "consulta_020": {
+    "id": "consulta_020",
+    "status": "error",
+    "reason": "La consulta está vacía."
+  },
+  "consulta_021": {
+    "id": "consulta_021",
+    "status": "error",
+    "reason": "La consulta está vacía."
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "consulta_001": {
+    "id": "consulta_001",
+    "category": "cursos",
+    "status": "resolved",
+    "answer": "No, Programación Inicial no requiere conocimientos previos de programación.",
+    "reason": null,
+    "sources": ["cursos"]
+  },
+  "consulta_002": {
+    "id": "consulta_002",
+    "category": "horarios",
+    "status": "resolved",
+    "answer": "Programación Inicial comienza el 9 de marzo de 2027 y se dicta los martes y jueves de 19:00 a 21:00.",
+    "reason": null,
+    "sources": ["calendario"]
+  },
+  "consulta_003": {
+    "id": "consulta_003",
+    "category": "inscripciones",
+    "status": "resolved",
+    "answer": "Necesitas tener al menos 16 años, informar una dirección de correo y completar los datos solicitados en el formulario electrónico.",
+    "reason": null,
+    "sources": ["inscripciones"]
+  },
+  "consulta_004": {
+    "id": "consulta_004",
+    "category": "cursos",
+    "status": "resolved",
+    "answer": "No, Programación Inicial es gratuito.",
+    "reason": null,
+    "sources": ["cursos"]
+  },
+  "consulta_005": {
+    "id": "consulta_005",
+    "category": "certificaciones",
+    "status": "resolved",
+    "answer": "Debes completar al menos el 80% de las actividades obligatorias y entregar el proyecto final. La constancia se envía a las dos semanas siguientes a la finalización del curso.",
+    "reason": null,
+    "sources": ["certificaciones"]
+  },
+  "consulta_006": {
+    "id": "consulta_006",
+    "category": "institucion",
+    "status": "resolved",
+    "answer": "La atención administrativa se realiza exclusivamente por correo electrónico a consultas@centrohorizonte.example.",
+    "reason": null,
+    "sources": ["institucion"]
+  },
+  "consulta_007": {
+    "id": "consulta_007",
+    "category": "inscripciones",
+    "status": "resolved",
+    "answer": "No se solicita experiencia laboral previa. Las clases son los martes y jueves de 19:00 a 21:00, hora de Uruguay.",
+    "reason": null,
+    "sources": ["inscripciones", "calendario"]
+  },
+  "consulta_008": {
+    "id": "consulta_008",
+    "category": "cursos",
+    "status": "resolved",
+    "answer": "Sí, es gratuito. Quienes completan al menos el 80% de las actividades obligatorias y entregan el proyecto final reciben una constancia digital.",
+    "reason": null,
+    "sources": ["cursos", "certificaciones"]
+  },
+  "consulta_009": {
+    "id": "consulta_009",
+    "category": "inscripciones",
+    "status": "needs_review",
+    "answer": null,
+    "reason": "La edad cumple el mínimo de 16 años, pero no hay horarios ni fechas anunciadas para actividades presenciales en enero de 2027.",
+    "sources": ["inscripciones", "calendario"]
+  },
+  "consulta_010": {
+    "id": "consulta_010",
+    "category": "inscripciones",
+    "status": "needs_review",
+    "answer": null,
+    "reason": "La inscripción está documentada, pero no hay información publicada sobre pagos en cuotas.",
+    "sources": ["inscripciones"]
+  },
+  "consulta_011": {
+    "id": "consulta_011",
+    "category": "calendario",
+    "status": "needs_review",
+    "answer": null,
+    "reason": "No hay información publicada ni fechas anunciadas sobre cursos presenciales en enero de 2027.",
+    "sources": ["calendario", "cursos"]
+  },
+  "consulta_012": {
+    "id": "consulta_012",
+    "category": "cursos",
+    "status": "needs_review",
+    "answer": null,
+    "reason": "La consulta no indica el curso y hay tres con duraciones distintas.",
+    "sources": ["cursos"]
+  }
+}

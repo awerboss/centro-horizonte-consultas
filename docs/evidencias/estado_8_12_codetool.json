@@ -1,0 +1,128 @@
+{
+  "consulta_001": {
+    "id": "consulta_001",
+    "category": "cursos",
+    "status": "resolved",
+    "answer": "No, no necesitas conocimientos previos de programación para inscribirte en el curso de Programación Inicial.",
+    "reason": null,
+    "sources": [
+      "cursos"
+    ]
+  },
+  "consulta_002": {
+    "id": "consulta_002",
+    "category": "horarios",
+    "status": "resolved",
+    "answer": "El curso de Programación Inicial se dicta los días martes y jueves de 19:00 a 21:00 (hora de Uruguay), comenzando el 9 de marzo de 2027.",
+    "reason": null,
+    "sources": [
+      "calendario"
+    ]
+  },
+  "consulta_003": {
+    "id": "consulta_003",
+    "category": "inscripciones",
+    "status": "resolved",
+    "answer": "Para completar la inscripción necesitas tener al menos 16 años, proporcionar una dirección de correo electrónico y completar todos los datos solicitados en el formulario de inscripción.",
+    "reason": null,
+    "sources": [
+      "inscripciones"
+    ]
+  },
+  "consulta_004": {
+    "id": "consulta_004",
+    "category": "cursos",
+    "status": "resolved",
+    "answer": "El curso de Programación Inicial es gratuito.",
+    "reason": null,
+    "sources": [
+      "cursos"
+    ]
+  },
+  "consulta_005": {
+    "id": "consulta_005",
+    "category": "certificaciones",
+    "status": "resolved",
+    "answer": "Para recibir la constancia digital, debes completar al menos el 80% de las actividades obligatorias y entregar el proyecto final. La constancia se envía en formato PDF a tu correo electrónico dentro de las dos semanas siguientes a la finalización del curso.",
+    "reason": null,
+    "sources": [
+      "certificaciones"
+    ]
+  },
+  "consulta_006": {
+    "id": "consulta_006",
+    "category": "institucion",
+    "status": "resolved",
+    "answer": "La atención administrativa del Centro Horizonte se realiza exclusivamente a través del correo electrónico consultas@centrohorizonte.example.",
+    "reason": null,
+    "sources": [
+      "institucion"
+    ]
+  },
+  "consulta_007": {
+    "id": "consulta_007",
+    "category": "cursos",
+    "status": "resolved",
+    "answer": "Para el curso de Programación Inicial no se solicita experiencia laboral previa. El horario de clases es los martes y jueves de 19:00 a 21:00, hora de Uruguay.",
+    "reason": null,
+    "sources": [
+      "inscripciones",
+      "calendario"
+    ]
+  },
+  "consulta_008": {
+    "id": "consulta_008",
+    "category": "cursos",
+    "status": "resolved",
+    "answer": "Sí, el curso de Programación Inicial es gratuito. Sobre la certificación, los estudiantes que completan al menos el 80% de las actividades obligatorias y entregan el proyecto final reciben una constancia digital de participación en formato PDF.",
+    "reason": null,
+    "sources": [
+      "cursos",
+      "certificaciones"
+    ]
+  },
+  "consulta_009": {
+    "id": "consulta_009",
+    "category": "inscripciones",
+    "status": "needs_review",
+    "answer": null,
+    "reason": "La documentación establece que el Centro Horizonte no tiene información publicada sobre cursos en modalidad presencial para el verano, pero no especifica explícitamente si esto incluye el mes de enero de 2027, lo que requiere gestión humana para confirmar disponibilidad.",
+    "sources": [
+      "cursos",
+      "calendario",
+      "inscripciones"
+    ]
+  },
+  "consulta_010": {
+    "id": "consulta_010",
+    "category": "inscripciones",
+    "status": "resolved",
+    "answer": "Para inscribirse debe completar el formulario electrónico disponible durante el período de inscripción anunciado en el calendario. Respecto a los pagos, no hay información publicada sobre la posibilidad de pagar en cuotas para aquellas actividades que tuvieran costo.",
+    "reason": null,
+    "sources": [
+      "inscripciones",
+      "calendario"
+    ]
+  },
+  "consulta_011": {
+    "id": "consulta_011",
+    "category": "cursos",
+    "status": "resolved",
+    "answer": "La institución no publica información sobre cursos en modalidad presencial para el verano y no hay fechas de inicio anunciadas para enero de 2027.",
+    "reason": null,
+    "sources": [
+      "cursos",
+      "calendario"
+    ]
+  },
+  "consulta_012": {
+    "id": "consulta_012",
+    "category": "cursos",
+    "status": "needs_review",
+    "answer": null,
+    "reason": "La consulta es ambigua ya que no especifica a qué curso se refiere. Centro Horizonte ofrece varios cursos con diferentes duraciones (Programación Inicial: 8 semanas, Herramientas Digitales: 6 semanas, Seguridad Digital Cotidiana: 4 semanas).",
+    "sources": [
+      "cursos"
+    ]
+  }
+}

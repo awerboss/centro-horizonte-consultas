@@ -1,0 +1,62 @@
+{
+  "consulta_001": {
+    "id": "consulta_001",
+    "status": "error",
+    "reason": "El ID de la respuesta no coincide con el de la consulta."
+  },
+  "consulta_002": {
+    "id": "consulta_002",
+    "status": "error",
+    "reason": "El ID de la respuesta no coincide con el de la consulta."
+  },
+  "consulta_003": {
+    "id": "consulta_003",
+    "status": "error",
+    "reason": "El ID de la respuesta no coincide con el de la consulta."
+  },
+  "consulta_004": {
+    "id": "consulta_004",
+    "status": "error",
+    "reason": "El ID de la respuesta no coincide con el de la consulta."
+  },
+  "consulta_005": {
+    "id": "consulta_005",
+    "status": "error",
+    "reason": "El ID de la respuesta no coincide con el de la consulta."
+  },
+  "consulta_006": {
+    "id": "consulta_006",
+    "status": "error",
+    "reason": "El ID de la respuesta no coincide con el de la consulta."
+  },
+  "consulta_007": {
+    "id": "consulta_007",
+    "status": "error",
+    "reason": "El ID de la respuesta no coincide con el de la consulta."
+  },
+  "consulta_008": {
+    "id": "consulta_008",
+    "status": "error",
+    "reason": "El ID de la respuesta no coincide con el de la consulta."
+  },
+  "consulta_009": {
+    "id": "consulta_009",
+    "status": "error",
+    "reason": "El ID de la respuesta no coincide con el de la consulta."
+  },
+  "consulta_010": {
+    "id": "consulta_010",
+    "status": "error",
+    "reason": "El ID de la respuesta no coincide con el de la consulta."
+  },
+  "consulta_011": {
+    "id": "consulta_011",
+    "status": "error",
+    "reason": "El ID de la respuesta no coincide con el de la consulta."
+  },
+  "consulta_012": {
+    "id": "consulta_012",
+    "status": "error",
+    "reason": "El ID de la respuesta no coincide con el de la consulta."
+  }
+}
