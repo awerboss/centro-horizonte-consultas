@@ -19,6 +19,7 @@ def iniciar_chat():
         (raiz / "config.json").read_text(encoding="utf-8")
     )
 
+    # El chat guarda sus consultas y resultados aparte para no mezclarlos con el lote.
     carpeta = raiz / "inbox_chat"
     carpeta.mkdir(exist_ok=True)
 
@@ -42,6 +43,7 @@ def iniciar_chat():
             print("Ingresá una consulta válida.")
             continue
 
+        # Cada pregunta recibe un ID propio para asociar el TXT con su respuesta.
         identificador = f"consulta_chat_{uuid4().hex}"
         archivo = carpeta / f"{identificador}.txt"
 
@@ -50,6 +52,8 @@ def iniciar_chat():
         print("\nProcesando consulta...")
 
         try:
+            # El chat reutiliza el mismo cliente y la misma validación que el procesador
+            # por lote.
             consulta = leer_consulta(archivo)
 
             resultado = call_n8n(
