@@ -2,7 +2,7 @@
 
 ## Entorno y procedimiento
 
-- **Modelo:** `gemini-3.1-flash-lite` (indicado por los docentes), con temperatura 0.4 y un máximo de 1024 tokens de salida, a través de un Basic LLM Chain.
+- **Modelo:** `gemini-3.1-flash-lite`, con temperatura 0.4 y un máximo de 1024 tokens de salida, a través de un Basic LLM Chain.
 - **n8n:** 2.46.5 en Docker (`compose.yaml`). Workflow final: [`workflow_12_12.json`](evidencias/workflow_12_12.json), igual al `workflow.json` del repo, con Retry On Fail en el Basic LLM Chain (3 intentos, 5000 ms).
 - **Fecha de la corrida vigente:** 12/12/2026. Las corridas anteriores (7/12, 8/12, 9/12) se describen en la [bitácora](bitacora.md).
 - **Datos:** las 12 consultas públicas de `inbox/` y las 9 adicionales de `pruebas/inbox_adicional/` (013 a 021), sin modificar. Los resultados esperados de 001 a 012 se definieron antes de ejecutar: [`resultados_esperados_001_012.json`](evidencias/resultados_esperados_001_012.json). Los de 013 a 021 figuran en la tabla de casos adicionales.
