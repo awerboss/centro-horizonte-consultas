@@ -1,4 +1,5 @@
 import json
+import time
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
@@ -96,14 +97,21 @@ if __name__ == "__main__":
 
     ruta_estado = raiz / config["state_file"]
     estados = cargar_estados(ruta_estado)
+    pausa = config.get("delay_between_requests", 0)
+    if not isinstance(pausa, (int, float)) or pausa < 0:
+        raise SystemExit("delay_between_requests debe ser un número mayor o igual a 0.")
+
     print(f"Consultas encontradas: {len(archivos)}")
     for archivo in archivos:
         if estados.get(archivo.stem, {}).get("status") in ("resolved", "needs_review"):
+            print(archivo.stem, "- omitida (ya finalizada)")
             continue
+        enviada = False
         try:
             consulta = leer_consulta(archivo)
             if not consulta["question"]:
                 raise ValueError("La consulta está vacía.")
+            enviada = True
             resultado = call_n8n(config["webhook_url"], consulta)
             validar_respuesta(resultado, archivo.stem)
         except (WebhookError, ValueError, OSError) as error:
@@ -115,3 +123,5 @@ if __name__ == "__main__":
         estados[archivo.stem] = resultado
         guardar_estados(ruta_estado, estados)
         print(archivo.stem, "-", resultado["status"])
+        if enviada:
+            time.sleep(pausa)
