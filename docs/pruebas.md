@@ -2,6 +2,7 @@
 
 ## Consultas originales
 
+Esperado: resultados definidos por Franco antes de ejecutar, contrastados con `knowledge_base.md` ([`resultados_esperados_001_012.json`](evidencias/resultados_esperados_001_012.json)). Obtenido: corrida del 12/12 ([`estado_12_12_exito.json`](evidencias/estado_12_12_exito.json)), con el prompt ajustado, el Basic LLM Chain y la pausa entre consultas.
 
 | Consulta | Condición | Esperado y fundamento | Obtenido (12/12) | Conclusión |
 |---|---|---|---|---|
@@ -18,9 +19,9 @@
 | 011 | Cursos presenciales en enero 2027 | needs_review, calendario, answer nulo. Motivo: no hay información publicada ni fechas anunciadas sobre presenciales en enero de 2027. Fuentes: calendario, cursos. | needs_review, calendario, answer nulo. Motivo: falta confirmar la oferta presencial de enero de 2027; no hay información publicada ni fechas anunciadas. Fuentes: cursos, calendario. | Correcto. Corregido respecto de la primera corrida. |
 | 012 | Duración de "el curso" sin especificar | needs_review, cursos, answer nulo. Motivo: la consulta no indica el curso y hay tres con duraciones distintas. Fuentes: cursos. | needs_review, cursos, answer nulo. Motivo: «La consulta no especifica a qué curso se refiere, por lo que no es posible determinar la duración.» Fuentes: ninguna. | Correcto en estado. El motivo señala que falta el curso, pero no menciona que hay tres con duraciones distintas ni cita cursos. |
 
-**Resumen (corrida del 12 de diciembre):** las 12 consultas cumplen el contrato JSON, ninguna inventa datos y las 12 toman la decisión esperada. Quedan diferencias menores de categoría (002, 007), de contenido (002 no menciona la fecha de inicio) y de fuentes (009, 012).
+**Resumen (12/12):** 12/12 cumplen el contrato JSON, ninguna inventa datos y los 12 estados coinciden con lo esperado. Quedan diferencias menores de categoría (002, 007), de contenido (002 no menciona la fecha de inicio) y de fuentes (009, 012).
 
-### Antecedente: primera corrida y ajuste del prompt del 7 de diciembre
+### Antecedente: primera corrida y ajuste del prompt (7/12)
 
 En la primera corrida, 12/12 cumplieron el contrato y ninguna inventó datos, pero solo 10/12 tomaron la decisión correcta. Las fallas (010 y 011) siguieron el mismo patrón: el modelo trataba "no hay información publicada" como una respuesta válida en lugar de derivar. Se ajustó el prompt para derivar la consulta completa si falta un dato necesario para cualquier parte, y se volvieron a ejecutar las 12 con un archivo de estado nuevo. Los 12 estados coincidieron con lo esperado.
 
@@ -39,7 +40,7 @@ En dos ejecuciones posteriores con la misma configuración y el mismo archivo de
 
 Se ejecutó `processor.py` con solo `consulta_013` y la URL de prueba de n8n local. El archivo `data/estado_webhook.json` pasó de `error` (HTTP 404) a `resolved` al reintentar. Se guardó el mismo ID, la categoría `cursos`, la respuesta de seis semanas, `reason: null` y la fuente `cursos`. El resultado coincide con la base institucional y confirma el recorrido completo con una consulta en inglés.
 
-Resultados esperados definidos antes de ejecutar. Los archivos están en `pruebas/inbox_adicional/`. Desde el 11/12, `inbox_dir` en `config.example.json` es una lista que incluye `inbox` y `pruebas/inbox_adicional`, así que una misma ejecución procesa las 21 consultas. Los resultados de la tabla provienen de la corrida del 12/12 (`state(éxito_12_12).json`).
+Resultados esperados definidos antes de ejecutar. Los archivos están en `pruebas/inbox_adicional/`. Desde el 11/12, `inbox_dir` en `config.example.json` es una lista que incluye `inbox` y `pruebas/inbox_adicional`, así que una misma ejecución procesa las 21 consultas. Los resultados de la tabla provienen de la corrida del 12/12 ([`estado_12_12_exito.json`](evidencias/estado_12_12_exito.json)).
 
 | Consulta | Condición | Esperado y fundamento | Obtenido | Conclusión |
 |---|---|---|---|---|
@@ -55,7 +56,7 @@ Resultados esperados definidos antes de ejecutar. Los archivos están en `prueba
 
 ### Corrida completa del 12/12 (con pausa entre consultas)
 
-Se procesaron las 21 consultas (`inbox` y `pruebas/inbox_adicional`) con Retry On Fail en n8n y `delay_between_requests: 5` en Python. No hubo errores 429 ni 500. Resultado: 11 `resolved`, 8 `needs_review` y 2 `error` (020 y 021, consultas vacías, que es lo esperado). Todos los estados coinciden con los esperados. Evidencia: `state(éxito_12_12).json`.
+Se procesaron las 21 consultas (`inbox` y `pruebas/inbox_adicional`) con Retry On Fail en n8n y `delay_between_requests: 5` en Python. No hubo errores 429 ni 500. Resultado: 11 `resolved`, 8 `needs_review` y 2 `error` (020 y 021, consultas vacías, que es lo esperado). Todos los estados coinciden con los esperados. Evidencia: [`estado_12_12_exito.json`](evidencias/estado_12_12_exito.json).
 
 ## Pruebas locales del procesador
 
