@@ -4,7 +4,7 @@
 
 - **Maximiliano Bentancor:** repositorio en GitHub, procesador Python (`processor.py`) y pruebas del procesador.
 - **Isabel Sáez:** entorno local (Docker, n8n, Python), credencial de Gemini y workflow de n8n.
-- **Franco:** diagrama de flujo, resultados esperados de las consultas y comparación con los resultados obtenidos.
+- **Franco Berriel:** diagrama de flujo, resultados esperados de las consultas y comparación con los resultados obtenidos.
 
 **Revisión entre pares:** Isabel comparte cada versión del workflow para que Maxi la pruebe desde Python; Maxi e Isabel comparten los archivos de estado JSON para que Franco los compare a mano con los resultados esperados; los cambios de código se suben por pull request y se prueban de nuevo antes de aprobarlos. La coordinación se hace por Discord, con reuniones generales del equipo.
 
