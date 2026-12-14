@@ -198,3 +198,24 @@ Imagen del diagrama (versión final, que agrega el camino de error técnico y el
 - **Material generado que se corrigió o descartó y motivo:** la primera implementación de la pausa falló; se volvió a la versión de GitHub para reaplicarla sobre una base limpia. `git pull` solo no descartaba los cambios locales: hizo falta `git restore`.
 - **Próximos pasos y responsables:** con las dos capas ([`estado_12_12_exito.json`](evidencias/estado_12_12_exito.json)) se procesaron las 21 consultas sin 429 ni 500: 11 `resolved`, 8 `needs_review` y 2 `error` (020 y 021, las consultas vacías, que es lo esperado). Se conserva la modificación. Queda pendiente actualizar la documentación con estos resultados (equipo).
 
+### 13/12 y 14/12 · Revisión y actualización de la documentación del repositorio
+
+- **Fecha y participantes:** 13/12 y 14/12/2026. Todo el equipo
+- **Propósito de la sesión:** que la documentación del repositorio refleje el estado real del proyecto al 12/12 y siga el formato de las plantillas de UTEC.
+- **Cambios realizados y evidencia asociada:**
+  - `docs/bitacora.md`: se pasó el registro del equipo en Discord (2/12 a 12/12) a entradas con los ocho campos de `plantillas/bitacora.md`, y se agregó la explicación del Code Tool del 8/12 y del cambio a Basic LLM Chain del 10/12.
+  - `docs/pruebas.md`: se completaron las consultas 015, 017, 018 y 019, que figuraban como "Pendiente". La tabla de 001 a 012 se actualizó con la corrida del 12/12 y los resultados esperados de Franco, y la primera corrida (10/12 → 12/12) se conservó como comparación de la mejora. Se agregaron las secciones de la plantilla: Entorno y procedimiento, Comparación de una mejora y Limitaciones.
+  - `docs/diseno.md`: se agregaron Problema y alcance y Alternativas consideradas, y se actualizaron el recorrido (nodo Code y Basic LLM Chain), el modelo y el reparto real del trabajo.
+  - `README.md`: se agregaro el modelo de `gemini-3.1-flash-lite`, `inbox_dir` como lista, `delay_between_requests` y una sección sobre `chat.py`.
+  - `workflow.json`: se reemplazó la versión con AI Agent por el workflow del 12/12 (Basic LLM Chain con Retry On Fail).
+  - `docs/evidencias/`: carpeta nueva con los prompts, archivos de estado, workflows, resúmenes y el diagrama de flujo citados en la bitácora y en pruebas.
+- **Decisiones y motivos:**
+  - Se usa `gemini-3.1-flash-lite`.
+  - Se subieron las evidencias al repositorio porque la bitácora citaba archivos que solo estaban en Discord.
+  - Donde el registro no tenía un dato, la bitácora dice "no se registró" en lugar de completarlo.
+- **Dificultades y cómo se investigaron:**
+  - El repositorio tenía documentos desactualizados: el `workflow.json` con AI Agent, las pruebas "Pendiente" y la tabla de 001 a 012 con resultados de la primera corrida.
+  - Se compararon fila por fila contra `estado_12_12_exito.json` y `resultados_esperados_001_012.json`.
+  - Se encontró que `prompt_anterior.txt` y `prompt_8_12.txt` tienen el mismo texto; se aclaró en la entrada del 8/12.
+- **Uso de IA o ayuda externa y cómo se verificó:** se usó Claude para ordenar el registro de Discord en el formato de la plantilla, comparar los resultados contra los JSON y detectar inconsistencias entre documentos (nombres, modelo, URL, rutas). Franco revisó los cambios, aportó los archivos originales y decidió qué versión del workflow subir. Isabel revisó la bitácora y pidió explicar el Code Tool, subir los JSON y seguir la plantilla.
+- **Material generado que se corrigió o descartó y motivo:** se descartó una corrección del workflow que limpiaba respuestas envueltas en bloques de código markdown; se subió el workflow del 12/12 tal como se probó, para que coincida con los resultados registrados. También se corrigieron referencias a archivos con nombres viejos.
