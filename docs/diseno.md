@@ -48,7 +48,3 @@ Los estados resolved y needs_review son finales para el procesador. Una segunda 
 Reparto propuesto al inicio: Franco implementa lectura, validación y persistencia; Isabel construye la integración Docker/n8n; Maxi prepara las instrucciones de Gemini y verifica la fundamentación. Para revisar entre pares, Isabel comprueba la recuperación de Python, Maxi sigue una consulta por el workflow y Franco contrasta respuestas con la base. Las pruebas posteriores cubrirían los doce casos públicos, tres adicionales y fallos técnicos.
 
 Reparto real: Maxi implementó el procesador Python y sus pruebas; Isabel, el entorno y el workflow de n8n; Franco, el diagrama de flujo, los resultados esperados y la comparación. Las pruebas cubrieron los doce casos públicos, nueve casos adicionales (013 a 021) y fallos técnicos. El detalle está en la [bitácora](bitacora.md) y en [pruebas](pruebas.md).
-## Actualización posterior a la implementación (12/12)
-- El reparto real quedó así: Maxi implementó el procesador Python y sus pruebas; Isabel, el entorno y el workflow de n8n; Franco, el diagrama de flujo, los resultados esperados y la comparación. El detalle está en la [bitácora](bitacora.md).
-- El workflow final usa un nodo Code que ordena las secciones de la base por relevancia y un Basic LLM Chain en lugar del AI Agent. Sigue enviando el documento completo, como se propuso en el paso 3.
-- Las pruebas cubrieron los doce casos públicos, nueve casos adicionales (013 a 021) y fallos técnicos. Los resultados están en [pruebas](pruebas.md).
