@@ -12,7 +12,7 @@ Límites:
 - Es un prototipo local (Python + n8n en Docker + Gemini). Python valida el formato del JSON; que las fuentes respalden realmente la respuesta se revisa a mano.
 
 ## Recorrido de una consulta
-Diagrama: [`diagrama_flujo.png`](evidencias/diagrama_flujo.png).
+Diagrama: [`Diagrama de flujo (1).png`](<evidencias/Diagrama de flujo (1).png>).
 
 1. Al iniciar, Python 3.11+ carga el JSON local de resultados, indexado por identificador. Recorre en orden los .txt de las carpetas indicadas en `inbox_dir` (`inbox/` y `pruebas/inbox_adicional/`), los lee en UTF-8 y usa el nombre sin extensión como id. Omite las consultas ya finalizadas y envía id y question mediante call_n8n.
 2. El webhook de n8n 2.46.5 recibe la consulta. El workflow lee /files/knowledge/knowledge_base.md del montaje de solo lectura y extrae su texto. Un nodo Code ordena las cinco secciones poniendo primero las relevantes para la pregunta y entrega a Gemini la pregunta y el documento completo.
