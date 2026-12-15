@@ -34,3 +34,10 @@ Cada consulta se guarda como `.txt` en `inbox_chat/` (ignorada por Git) y su res
 - [Bitácora](docs/bitacora.md)
 - [Pruebas y comparación](docs/pruebas.md)
 - [Contrato JSON](especificacion_tecnica.md)
+
+## Limitaciones conocidas
+
+- Gemini en plan gratuito admite 15 pedidos por minuto: por eso la pausa de 5 s (`delay_between_requests`) y el reintento en n8n. Si n8n tarda más de 60 s, la consulta queda en `error` y se reintenta en la siguiente ejecución.
+- Python valida el formato del JSON y que las fuentes sean válidas, pero que cada fuente respalde la respuesta se revisa a mano.
+- El modelo no es determinista: una misma consulta puede variar entre corridas. En la corrida final hubo diferencias menores de categoría (002, 007, 015) y de fuentes (009, 012, 015). El detalle está en [pruebas](docs/pruebas.md#limitaciones).
+- Solo responde con las cinco secciones de `knowledge_base.md`: no usa conocimiento general ni hace gestiones.
